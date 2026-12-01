@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff3e8">
+<title>A Little Birthday Garden for Anshii 🌼</title>
+<style>
+:root{--pink:#ff8fa3;--rose:#d94f78;--cream:#fff8ef;--ink:#503b42;--yellow:#ffd66b;--green:#6e9b72}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:34px 18px;position:relative;isolation:isolate;background:radial-gradient(circle at 15% 15%,#ffe3eb 0 9%,transparent 30%),radial-gradient(circle at 90% 30%,#fff0bd 0 8%,transparent 28%),linear-gradient(145deg,#fff6ee,#ffeaf0 60%,#fff4d9)}
+.hero:before,.hero:after{content:"✿";position:absolute;color:#f5a4b5;font-size:clamp(50px,9vw,110px);opacity:.32;z-index:-1;animation:float 6s ease-in-out infinite}.hero:before{top:8%;left:7%}.hero:after{right:8%;bottom:8%;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-18px) rotate(14deg)}}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:#b65e78;font-weight:800}
+h1{font: clamp(42px,9vw,82px)/.98 Georgia,serif;margin:16px 0;color:#9c4765}h1 span{color:#e89b37}
+.hero p{max-width:520px;line-height:1.7;margin:0 auto 22px;color:#755c62}
+.pill{background:#fff;border:1px solid #f7d3dc;border-radius:99px;padding:13px 22px;color:#a74769;box-shadow:0 8px 22px #c66b7a22;font-weight:800}
+.pill:hover{transform:translateY(-2px);box-shadow:0 12px 25px #c66b7a33}
+.hero-dog{width:min(250px,65vw);height:190px;object-fit:cover;border-radius:45% 45% 38% 38%;border:8px solid #fff;box-shadow:0 14px 35px #9e536433;margin:20px auto 0;display:block}
+section{padding:76px 18px;max-width:1050px;margin:auto;text-align:center}
+h2{font:clamp(32px,6vw,48px) Georgia,serif;color:#a34d68;margin:0 0 12px}
+.lead{color:#80676b;line-height:1.7;max-width:620px;margin:0 auto 28px}
+.flower-card{background:#fff;border:1px solid #f7d9d9;border-radius:28px;padding:16px;max-width:760px;margin:auto;box-shadow:0 16px 40px #9d5a5a12}
+.flower-card img{width:100%;max-height:480px;object-fit:contain;border-radius:18px;background:#fdf7ef}
+.caption{font:italic 18px Georgia,serif;color:#a34d68;padding:16px 6px 4px}
+.dog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.dog{background:white;border-radius:24px;padding:12px;box-shadow:0 12px 30px #a35a5a12;border:1px solid #f8dfe1;transition:.2s}
+.dog:hover{transform:translateY(-5px) rotate(-1deg)}
+.dog img{width:100%;height:210px;object-fit:cover;border-radius:17px}
+.dog h3{color:#a34d68;margin:12px 0 4px}.dog p{font-size:14px;color:#80676b;margin:0 0 10px}
+.paw{background:#fff0f3;color:#a34d68;border-radius:99px;padding:9px 14px;font-weight:800}
+#dogNote{min-height:28px;margin:18px auto 0;color:#9c4765;font-weight:700}
+.letter-wrap{background:linear-gradient(140deg,#fff0f3,#fff8e9);border:1px solid #f5d4d8;border-radius:28px;padding:26px;max-width:680px;margin:auto;box-shadow:0 15px 40px #a35a5a12}
+.envelope{font-size:58px;display:block;margin:2px auto 14px;animation:float 4s ease-in-out infinite}
+.letter{display:none;text-align:left;background:#fffdf9;border-radius:18px;padding:24px;line-height:1.9;box-shadow:inset 0 0 0 1px #f3e4d8;white-space:pre-line}
+.letter.open{display:block;animation:appear .7s ease}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+footer{text-align:center;padding:35px 18px 55px;color:#a47d83;font-size:13px}
+.sprinkle{position:fixed;top:-20px;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:.2}}
+@media(max-width:700px){.dog-grid{grid-template-columns:1fr;max-width:390px;margin:25px auto}.dog img{height:230px}section{padding:58px 16px}.letter-wrap{padding:17px}}
+
+.flower-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:left;margin:30px auto 0;max-width:900px}
+.flower-photo{margin:0;background:#fff;border:1px solid #f5dddd;border-radius:24px;padding:10px;overflow:hidden;box-shadow:0 14px 35px #9d5a5a12;transition:transform .25s,box-shadow .25s}
+.flower-photo:hover{transform:translateY(-5px);box-shadow:0 18px 42px #9d5a5a20}
+.flower-photo img{display:block;width:100%;height:clamp(210px,32vw,340px);object-fit:cover;border-radius:17px;background:#f6eee6}
+.flower-photo figcaption{padding:13px 8px 8px;display:flex;flex-direction:column;gap:5px}
+.flower-photo figcaption strong{font:22px Georgia,serif;color:#a34d68}
+.flower-photo figcaption span{font-size:13px;color:#80676b}
+.flower-photo figcaption a{font-size:11px;color:#9c6c73;text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+@media(max-width:620px){.flower-gallery{grid-template-columns:1fr;max-width:420px;gap:15px}.flower-photo img{height:280px}}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <div class="eyebrow">a tiny garden made with smiles &amp; paws</div>
+    <h1>Happy Birthday,<br><span>Anshii!</span> 🌼</h1>
+    <p>A little corner of the internet filled with flowers, fluffy friends and a few happy wishes — just for you.</p>
+    <button class="pill" onclick="document.querySelector('#garden').scrollIntoView({behavior:'smooth'})">Come inside ✨</button>
+    <img class="hero-dog" src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=700&q=85" alt="A happy golden retriever in a green garden">
+  </div>
+</header>
+
+<section id="garden">
+  <div class="eyebrow">real flowers, real photographs</div>
+  <h2>A garden that blooms for you 🌻</h2>
+  <p class="lead">Four little glimpses of nature — plumeria with their soft, creamy petals and sunflowers full of sunshine. These are real photographs, not AI-generated pictures.</p>
+  <div class="flower-gallery">
+    <figure class="flower-photo">
+      <img src="https://images.unsplash.com/photo-1756566762052-0dfcb6e5dc33?auto=format&fit=crop&w=1100&q=85" alt="Real close-up photograph of a pink plumeria flower" loading="lazy">
+      <figcaption><strong>Pink Plumeria</strong><span>Soft petals, a little tropical sunshine</span><a href="https://unsplash.com/photos/close-up-of-a-delicate-pink-plumeria-flower-0dVoVz5rWNs" target="_blank" rel="noopener">Photo by Eedgar Ivann · Unsplash</a></figcaption>
+    </figure>
+    <figure class="flower-photo">
+      <img src="https://images.unsplash.com/photo-1770823324464-ea3373db2586?auto=format&fit=crop&w=1100&q=85" alt="Real close-up photograph of a white plumeria flower with a yellow centre" loading="lazy">
+      <figcaption><strong>White Plumeria</strong><span>Delicate white and golden-yellow details</span><a href="https://unsplash.com/photos/a-white-plumeria-flower-with-yellow-center-WLUXcyAMesk" target="_blank" rel="noopener">Photo by Agustín Pimentel · Unsplash</a></figcaption>
+    </figure>
+    <figure class="flower-photo">
+      <img src="https://images.unsplash.com/photo-1533523611631-15e4ef69be08?auto=format&fit=crop&w=1100&q=85" alt="Real close-up photograph of a bright yellow sunflower" loading="lazy">
+      <figcaption><strong>Golden Sunflower</strong><span>A tiny piece of sunshine</span><a href="https://unsplash.com/photos/close-up-photography-of-yellow-sunflower-zpK28VGxkJw" target="_blank" rel="noopener">Photo by Aaron Burden · Unsplash</a></figcaption>
+    </figure>
+    <figure class="flower-photo">
+      <img src="https://images.unsplash.com/photo-1533598313300-ac574e6dd10d?auto=format&fit=crop&w=1100&q=85" alt="Real close-up photograph of sunflowers in bloom" loading="lazy">
+      <figcaption><strong>Sunflower Fields</strong><span>Bright, happy and full of life</span><a href="https://unsplash.com/photos/close-up-photography-of-sunflowers-172mGIcc3xc" target="_blank" rel="noopener">Photo by Sofia Ornelas · Unsplash</a></figcaption>
+    </figure>
+  </div>
+  <div class="caption">May your days be as bright as sunflowers and as lovely as plumeria 🤍</div>
+</section>
+
+<section>
+  <div class="eyebrow">the official birthday committee</div>
+  <h2>Three tiny bundles of happiness 🐾</h2>
+  <p class="lead">The puppies have arrived with important birthday duties: making you smile, collecting virtual pats and wishing you the happiest year ahead.</p>
+  <div class="dog-grid">
+    <article class="dog">
+      <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=700&q=85" alt="A cute dog looking at the camera">
+      <h3>Sir Wag-a-lot</h3><p>Chief Happiness Officer</p>
+      <button class="paw" onclick="pet('Sir Wag-a-lot')">Give a little pat 🐾</button>
+    </article>
+    <article class="dog">
+      <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=700&q=85" alt="A cheerful fluffy dog">
+      <h3>Miss Floof</h3><p>Head of Cuteness</p>
+      <button class="paw" onclick="pet('Miss Floof')">Give a little pat 🐾</button>
+    </article>
+    <article class="dog">
+      <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=700&q=85" alt="A playful puppy">
+      <h3>Captain Paws</h3><p>Birthday Party Specialist</p>
+      <button class="paw" onclick="pet('Captain Paws')">Give a little pat 🐾</button>
+    </article>
+  </div>
+  <div id="dogNote" aria-live="polite">Tap a puppy. They are very good at accepting compliments.</div>
+</section>
+
+<section>
+  <div class="eyebrow">one last little surprise</div>
+  <h2>A letter, just for you 💌</h2>
+  <p class="lead">The puppies insisted that you should get a proper birthday wish, too.</p>
+  <div class="letter-wrap">
+    <span class="envelope">💌</span>
+    <button class="pill" id="openLetter" onclick="openNote()">Open your birthday letter</button>
+    <div class="letter" id="letter">Dear Anshii,
+
+Happy Birthday! 🌷
+
+I hope this new year of your life brings you countless reasons to smile, peaceful days, exciting little adventures and people who make you feel appreciated.
+
+May you always find beauty in the little things — a lovely flower, a wagging tail, a favourite song or an unexpected happy moment.
+
+Keep smiling, keep being your lovely self, and may this year be extra kind to you.
+
+Wishing you a beautiful birthday and an even more beautiful year ahead. 🌻🐶
+
+— From someone who wanted to make your day a little brighter 🤍</div>
+  </div>
+</section>
+<footer>Made with a little code, lots of flowers and an unreasonable number of puppy smiles. 🌼</footer>
+<script>
+function pet(name){const notes=[name+" says: happy birthday, Anshii! 🐾","A very enthusiastic tail wag for you! 💗","You have officially been booped by a puppy nose. 🐶","Treat yourself to something lovely today! 🍪"];document.getElementById('dogNote').textContent=notes[Math.floor(Math.random()*notes.length)];sprinkle(12)}
+function openNote(){document.getElementById('letter').classList.add('open');document.getElementById('openLetter').textContent='A little wish, from the heart 🤍';sprinkle(35)}
+function sprinkle(n){const chars=['🌸','🌼','🐾','💗','✨'];for(let i=0;i<n;i++){const e=document.createElement('span');e.className='sprinkle';e.textContent=chars[Math.floor(Math.random()*chars.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*18)+'px';e.style.animationDuration=(3+Math.random()*4)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),7500)}}
+</script>
+</body></html>
