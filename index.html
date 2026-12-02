@@ -41,6 +41,18 @@ h1,h2{font-weight:400;line-height:1.04;margin:14px 0 18px;text-wrap:balance}h1{f
 @keyframes flower-sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
 .flower-stage:after{content:"✿";position:absolute;right:-8px;bottom:5px;font-size:58px;color:var(--pink);text-shadow:0 5px 20px #0008;animation:float 4s ease-in-out infinite}
 .tap-note{font:12px system-ui,sans-serif;color:var(--gold);margin-top:12px}
+
+.little-things{padding:58px 0 66px;border-bottom:1px solid #f4d58a22}
+.treat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px auto 0}
+.treat-card{overflow:hidden;border:1px solid #f4d58a44;border-radius:20px;background:#ffffff0b;text-align:left;box-shadow:0 14px 35px #08061144;transition:transform .25s,border-color .25s}
+.treat-card:hover{transform:translateY(-5px);border-color:#f4d58a99}
+.treat-card img{display:block;width:100%;height:158px;object-fit:cover}
+.treat-card div{padding:13px 14px 16px}
+.treat-card h3{font:600 15px Georgia,serif;color:var(--cream);margin:0 0 5px}
+.treat-card p{font:11px/1.6 system-ui,sans-serif;color:var(--muted);margin:0}
+@media(max-width:760px){.treat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:380px){.treat-grid{gap:9px}.treat-card img{height:125px}.treat-card div{padding:10px}}
+
 .puppy{width:min(82vw,440px);height:290px;object-fit:cover;border-radius:26px;border:1px solid #f4d58a66;box-shadow:0 20px 60px #08061166;margin:28px auto 18px;display:block}
 .choice-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px auto}
 .choice{border:1px solid #f4d58a55;background:#ffffff0d;color:var(--cream);padding:11px 16px;border-radius:99px;font:12px system-ui,sans-serif}
@@ -97,6 +109,16 @@ footer{text-align:center;padding:45px 18px 100px;color:#bcaabd;font:11px system-
    </div>
    <button class="btn" id="bloom">Watch it bloom 🌻</button>
    <div class="response" id="flowerWish">A little bud, holding a little sunshine. Tap to watch it bloom.</div>
+  </section>
+
+  <section class="little-things">
+   <div class="eyebrow">a few little things to make you smile</div>
+   <h2>Little joys, <em>just like you.</em></h2>
+   <p class="lead">A little white-chocolate break and a few white plumeria blooms.</p>
+   <div class="treat-grid" style="max-width:620px;grid-template-columns:repeat(2,minmax(0,1fr))">
+    <article class="treat-card"><img src="https://www.nestle-esar.com/sites/g/files/pydnoa441/files/2023-01/61613%20KitKat%204F%20White%20Import%20Pack.png" alt="KitKat White chocolate wafer bar" style="object-fit:contain;background:#fff;padding:12px"><div><h3>KitKat White 🤍</h3><p>A little white-chocolate break, just because.</p></div></article>
+    <article class="treat-card"><img src="white-plumeria.png" alt="White plumeria flowers with golden yellow centres"><div><h3>White Plumeria 🌸</h3><p>Soft white petals with a little sunshine in the middle.</p></div></article>
+   </div>
   </section>
   <section class="chapter">
    <div class="eyebrow">02 · your tiny happiness patrol</div>
