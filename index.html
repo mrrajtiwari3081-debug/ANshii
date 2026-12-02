@@ -36,7 +36,7 @@ h1,h2{font-weight:400;line-height:1.04;margin:14px 0 18px;text-wrap:balance}h1{f
 .flower-stage.bloom .petal,.flower-stage.bloom .petal-inner{opacity:1;transform:rotate(var(--angle)) scaleY(1)}
 .flower-stage.bloom .flower-core{opacity:1;transform:scale(1)}
 .flower-stage.bloom .bud-closed{opacity:0;transform:scale(.25)}
-.flower-stage.bloom .bracts{opacity:0;transform:scale(.28) rotate(18deg)}
+.flower-stage.bloom .bracts{display:none!important;opacity:0!important;visibility:hidden!important;transform:scale(.28) rotate(18deg)}
 .flower-stage.bloom .bloom-art{animation:flower-sway 4s ease-in-out 1.8s infinite alternate}
 @keyframes flower-sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
 .flower-stage:after{content:"✿";position:absolute;right:-8px;bottom:5px;font-size:58px;color:var(--pink);text-shadow:0 5px 20px #0008;animation:float 4s ease-in-out infinite}
