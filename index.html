@@ -2,143 +2,262 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#160f1c">
-<title>A Little Film for Anshii 🌻</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff3f5">
+<title>For Anshii — A Little Birthday Garden 🌻</title>
 <style>
-:root{--cream:#fff4e9;--rose:#ffc1cf;--gold:#f6d78a;--ink:#241b29}
+:root{--pink:#f7a9bd;--rose:#bd5877;--cream:#fff9f1;--ink:#59434a;--yellow:#ffe08a;--green:#729778}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#100d15;color:white;font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;overflow-x:hidden}
 button{font:inherit;cursor:pointer}
-#film{position:relative;width:100%;height:100svh;min-height:520px;overflow:hidden;background:#17101b;isolation:isolate}
-.scene{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity 1.25s ease,visibility 1.25s}
-.scene.active{opacity:1;visibility:visible}
-.scene-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.58) saturate(.88);transform:scale(1.04);transition:transform 12s linear}
-.scene.active .scene-bg{transform:scale(1.15)}
-.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#08060b55 0%,#100b1680 58%,#0b0810d9 100%);z-index:0}
-.content{position:relative;z-index:1;width:min(850px,90vw);text-align:center;padding:30px 16px;margin:auto;animation:rise 1.3s both}
-.kicker{font:700 10px/1.5 system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
-h1,h2{font-weight:400;line-height:1.04;margin:0 auto 18px;text-wrap:balance;text-shadow:0 5px 28px #0008}
-h1{font-size:clamp(48px,11vw,108px);letter-spacing:-.045em}
-h2{font-size:clamp(38px,8vw,78px);letter-spacing:-.035em}
-h1 em,h2 em{color:var(--rose);font-style:italic}
-.copy{font:400 clamp(15px,2.2vw,19px)/1.8 system-ui,sans-serif;color:#fff0e9;max-width:590px;margin:0 auto}
-.small-note{font:12px/1.6 system-ui,sans-serif;color:#f8e6ddaa;margin-top:18px}
-.start-card{border:1px solid #ffffff40;background:#130d1c65;backdrop-filter:blur(10px);border-radius:26px;padding:34px 22px;max-width:680px;margin:auto;box-shadow:0 20px 80px #0005}
-.cta{border:1px solid #ffe5d7aa;background:#fff4e9;color:#442b39;border-radius:99px;padding:14px 23px;font:700 13px system-ui,sans-serif;letter-spacing:.04em;box-shadow:0 8px 30px #0004;transition:transform .2s,background .2s}
-.cta:hover{transform:translateY(-2px);background:white}
-.controls{position:absolute;z-index:5;left:0;right:0;bottom:0;padding:16px max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:linear-gradient(transparent,#08060dcc);display:flex;align-items:center;gap:12px}
-.control-btn{width:40px;height:40px;border:1px solid #ffffff55;border-radius:50%;color:white;background:#ffffff18;backdrop-filter:blur(8px);font:16px system-ui,sans-serif}
-.progress-wrap{flex:1;min-width:0}
-.progress-track{height:3px;background:#ffffff45;border-radius:5px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .25s linear}
-.time{font:11px system-ui,sans-serif;color:#fff9;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sound-label{font:11px system-ui,sans-serif;color:#fff9;white-space:nowrap}
-#soundBtn{width:auto;padding:0 12px;border-radius:99px;font-size:11px}
-#restart{font-size:11px}
-.film-grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
-.petals{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.petal{position:absolute;top:-30px;font-size:18px;opacity:0;animation:drift 9s linear infinite}
-@keyframes drift{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:.8}90%{opacity:.7}100%{transform:translate3d(70px,110vh,0) rotate(300deg);opacity:0}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-.letter{max-width:590px;margin:22px auto 0;padding:22px 24px;border:1px solid #ffe8dc66;background:#190f1e99;backdrop-filter:blur(10px);border-radius:18px;text-align:left;font:15px/1.9 system-ui,sans-serif;color:#fff0e8}
-.signature{font:italic 22px Georgia,serif;color:var(--rose);margin-top:14px}
-.end-mark{font-size:38px;margin-bottom:14px}
-#tapHint{position:absolute;z-index:4;top:18px;left:50%;transform:translateX(-50%);font:10px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff9;white-space:nowrap}
-@media(max-width:600px){#film{min-height:500px}.content{width:92vw;padding:22px 12px}.start-card{padding:28px 17px}.controls{gap:8px;padding-top:12px}.control-btn{width:36px;height:36px}.sound-label{display:none}.time{font-size:10px}.copy{line-height:1.7}.letter{font-size:13px;padding:17px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+a{color:inherit}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:34px 18px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 12% 16%,#ffe0e9 0 10%,transparent 30%),radial-gradient(circle at 88% 24%,#fff0bd 0 8%,transparent 28%),linear-gradient(145deg,#fff8ef,#ffeaf0 62%,#fff4d9)}
+.hero:before,.hero:after{content:"✿";position:absolute;color:#ed9db1;font-size:clamp(65px,11vw,130px);opacity:.35;z-index:-1;animation:float 6s ease-in-out infinite}
+.hero:before{top:8%;left:7%}.hero:after{right:8%;bottom:7%;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-16px) rotate(13deg)}}
+.hero-inner{max-width:760px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:#b65e78;font-weight:800}
+h1,h2{font-family:Georgia,serif;font-weight:400;color:#9c4765;line-height:1.03}
+h1{font-size:clamp(48px,10vw,88px);margin:16px 0}
+h1 span{color:#e6a33f;font-style:italic}
+h2{font-size:clamp(34px,6vw,54px);margin:12px 0 20px}
+.hero p{max-width:560px;line-height:1.8;margin:0 auto 24px;color:#755c62}
+.pill{background:#fff;border:1px solid #f2cbd5;border-radius:99px;padding:13px 22px;color:#a74769;box-shadow:0 8px 22px #c66b7a22;font-weight:750;transition:.2s}
+.pill:hover{transform:translateY(-2px);background:#fff9fb}
+.hero-doodles{font-size:30px;margin:18px 0}
+
+section{padding:76px 18px;max-width:1120px;margin:auto;text-align:center}
+section p.lead{max-width:650px;margin:0 auto 28px;line-height:1.8;color:#80676b}
+.flower-grid,.dog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.photo-card{background:white;border:1px solid #f2dce0;border-radius:22px;padding:10px;box-shadow:0 12px 30px #9c5c6c12;transition:transform .25s;cursor:pointer;text-align:left}
+.photo-card:hover{transform:translateY(-5px) rotate(-.5deg)}
+.photo-card img{width:100%;height:220px;object-fit:cover;border-radius:15px;display:block}
+.photo-card strong{display:block;color:#9c4765;margin:12px 7px 4px}
+.photo-card small{display:block;color:#927b80;margin:0 7px 8px;line-height:1.45}
+.dog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dog-grid .photo-card img{height:250px}
+.dog-grid .photo-card{text-align:center}
+.dog-grid .photo-card strong{margin-bottom:10px}
+.note{min-height:28px;margin:22px auto 0;color:#a34d68;font-weight:750}
+.dog-section{max-width:none;background:linear-gradient(180deg,#fff3f5,#fff9f1);padding-left:max(18px,calc((100vw - 1120px)/2));padding-right:max(18px,calc((100vw - 1120px)/2))}
+.letter-wrap{max-width:760px;margin:30px auto 0}
+.envelope{position:relative;background:#f5cbd4;border-radius:18px;padding:24px;box-shadow:0 18px 40px #a75b701c;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 49.7%,#eeb5c2 50%,transparent 50.5%),linear-gradient(225deg,transparent 49.7%,#eeb5c2 50%,transparent 50.5%);opacity:.5;pointer-events:none}
+.envelope-top{position:relative;z-index:1;font-size:42px;margin:5px 0 12px}
+.letter-paper{display:none;position:relative;z-index:1;background:#fffdf9;border-radius:14px;padding:28px 26px;text-align:left;line-height:1.85;color:#70565d;box-shadow:0 8px 22px #8c4c5d12}
+.letter-paper.open{display:block;animation:letterIn .65s ease both}
+@keyframes letterIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.letter-paper p{margin:0 0 14px}
+.signature{font:italic 24px Georgia,serif;color:#b65374;margin-top:12px}
+.surprise{margin:32px auto 0;padding:28px 20px;max-width:760px;background:linear-gradient(135deg,#fff0f3,#fff8df);border:1px solid #f2d9dc;border-radius:26px}
+.surprise .big{font-size:40px}
+footer{text-align:center;padding:30px 18px 45px;color:#9a7d84;font-size:13px}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.petal{position:absolute;top:-30px;animation:fall linear forwards;font-size:20px}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@media(max-width:760px){.flower-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dog-grid{grid-template-columns:1fr 1fr}.photo-card img{height:190px}.dog-grid .photo-card img{height:190px}}
+@media(max-width:460px){section{padding:58px 15px}.flower-grid{gap:10px}.dog-grid{gap:10px}.photo-card{padding:7px;border-radius:17px}.photo-card img,.dog-grid .photo-card img{height:155px;border-radius:12px}.photo-card strong{font-size:14px}.photo-card small{font-size:11px}.letter-paper{padding:22px 18px}}
+
+
+
+.music-player{
+  position:relative;z-index:5;left:auto;bottom:auto;
+  transform:none;margin:12px auto;width:min(520px,calc(100vw - 28px));
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;
+  column-gap:12px;row-gap:7px;padding:12px 14px;
+  border:1px solid #f0d5d8;border-radius:20px;background:#fffdf4f2;
+  box-shadow:0 10px 30px #70404a25;backdrop-filter:blur(12px);color:#8e4964;
+}
+.music-play{grid-column:1;grid-row:1 / span 2;border:0;border-radius:99px;background:#bd5877;color:white;padding:11px 15px;font-size:12px;font-weight:800;white-space:nowrap;min-height:42px}
+.music-volume{grid-column:2;grid-row:1;display:grid;grid-template-columns:auto minmax(60px,1fr);align-items:center;gap:8px;font:11px system-ui,sans-serif;color:#805b67;min-width:0}
+.music-volume input{width:100%;min-width:60px;margin:0;accent-color:#bd5877}
+.music-status{grid-column:2;grid-row:2;font:10px/1.2 system-ui,sans-serif;color:#9b7781;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:480px){
+  .music-player{width:calc(100vw - 20px);bottom:max(10px,env(safe-area-inset-bottom));padding:10px 11px;column-gap:9px;row-gap:5px;border-radius:17px}
+  .music-play{padding:9px 11px;font-size:11px;min-height:40px}
+  .music-volume{font-size:10px;gap:6px}
+  .music-status{font-size:9px}
+}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<main id="film" aria-label="A 60-second birthday film for Anshii">
-  <div id="scenes">
-    <section class="scene active" data-duration="12000" aria-label="Opening scene">
-      <img class="scene-bg" src="https://images.unsplash.com/photo-1533598313300-ac574e6dd10d?auto=format&fit=crop&w=1800&q=90" alt="Sunflowers glowing in warm evening light">
-      <div class="content">
-        <div class="start-card">
-          <div class="kicker">a tiny film · made with warmth</div>
-          <h1>For <em>Anshii</em></h1>
-          <p class="copy">Some people make ordinary days feel a little brighter.<br>This little film is for one of them.</p>
-          <div style="margin-top:28px"><button class="cta" id="begin">Begin your little film&nbsp; ✨</button></div>
-          <div class="small-note">A minute of flowers, puppy smiles and birthday wishes.</div>
-        </div>
-      </div>
-    </section>
-    <section class="scene" data-duration="12000" aria-label="Flowers scene">
-      <img class="scene-bg" src="https://images.unsplash.com/photo-1756566762052-0dfcb6e5dc33?auto=format&fit=crop&w=1800&q=90" alt="Pink plumeria flower">
-      <div class="content">
-        <div class="kicker">scene one · a little garden</div>
-        <h2>Like flowers,<br><em>you bring colour.</em></h2>
-        <p class="copy">A little plumeria for the gentle moments, a sunflower for the bright ones — and a wish that your days hold plenty of both.</p>
-      </div>
-    </section>
-    <section class="scene" data-duration="12000" aria-label="Sunflowers scene">
-      <img class="scene-bg" src="https://images.unsplash.com/photo-1533523611631-15e4ef69be08?auto=format&fit=crop&w=1800&q=90" alt="Golden sunflower">
-      <div class="content">
-        <div class="kicker">scene two · sunshine</div>
-        <h2>More sunshine.<br><em>More little joys.</em></h2>
-        <p class="copy">May there always be reasons to smile, new places to discover, favourite songs to replay and tiny moments that turn into lovely memories.</p>
-      </div>
-    </section>
-    <section class="scene" data-duration="12000" aria-label="Puppies scene">
-      <img class="scene-bg" src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1800&q=90" alt="Happy golden retriever outdoors">
-      <div class="content">
-        <div class="kicker">scene three · mandatory puppy break</div>
-        <h2>Because every<br>birthday needs <em>puppy love.</em></h2>
-        <p class="copy">A few extra tail wags, a pocketful of happy and absolutely no shortage of cute faces. 🐾</p>
-      </div>
-    </section>
-    <section class="scene" data-duration="12000" aria-label="Birthday letter and final wishes">
-      <img class="scene-bg" src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1800&q=90" alt="Cute dog looking at the camera">
-      <div class="content">
-        <div class="kicker">one last thing · from the heart</div>
-        <h2>Happy Birthday,<br><em>Anshii.</em> 🌻</h2>
-        <div class="letter">
-          I hope this new year brings you peaceful days, exciting little adventures, kind people and countless reasons to laugh. Keep being your lovely self, keep doing the things that make you happy, and never forget how much beauty there is waiting for you.
-          <div class="signature">Keep blooming. 💗</div>
-        </div>
-        <div class="small-note">Made just to bring a smile to your day.</div>
-      </div>
-    </section>
+<div id="petals" aria-hidden="true"></div>
+<audio id="birthdayTrack" src="happy-birthday-instrumental.wav" preload="auto"></audio>
+
+<div class="music-player" aria-label="Birthday music player">
+  <button class="music-play" id="musicToggle" type="button">▶ Play birthday song</button>
+  <label class="music-volume">♫ <span>Volume</span>
+    <input id="musicVolume" type="range" min="0" max="100" value="90" aria-label="Music volume">
+  </label>
+  <span class="music-status" id="musicStatus">Happy Birthday to You</span>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="eyebrow">a little birthday surprise</div>
+    <div class="hero-doodles" aria-hidden="true">🌻 🐾 🌸</div>
+    <h1>Hey, <span>Anshii!</span></h1>
+    <p>I made you a tiny corner of the internet — filled with flowers, puppy faces and a few birthday wishes. Hope it makes you smile. 💗</p>
+    <button class="pill" onclick="document.querySelector('#garden').scrollIntoView({behavior:'smooth'})">Come into your garden ✨</button>
+    <div class="hero-doodles" aria-hidden="true">🌼 ✨ 🐶</div>
+    <div class="music-player">
+      <div class="music-caption">A LITTLE SONG FOR YOU ♡</div>
+      <iframe
+        src="https://open.spotify.com/embed/track/4nTjkWK590oBDcnIxTr1mI?utm_source=generator&theme=0"
+        title="Favorite Girl by Justin Bieber — Spotify player"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
   </div>
-  <div class="petals" id="petals" aria-hidden="true"></div>
-  <div class="film-grain"></div>
-  <div id="tapHint">A little birthday film · 60 seconds</div>
-  <div class="controls">
-    <button class="control-btn" id="playPause" aria-label="Play or pause">Ⅱ</button>
-    <div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="progress"></div></div></div>
-    <span class="time" id="clock">0:00 / 1:00</span>
-    <span class="sound-label">soft piano</span>
-    <button class="control-btn" id="soundBtn" aria-label="Toggle soft piano">♫ Sound off</button>
-    <button class="control-btn" id="restart" aria-label="Restart film">↺</button>
+</header>
+
+<section id="garden">
+  <div class="eyebrow">little things that bloom</div>
+  <h2>A garden, just for you 🌷</h2>
+  <p class="lead">A few flowers to brighten the screen — tap any one of them for a tiny wish.</p>
+  <div class="flower-grid">
+    <article class="photo-card" tabindex="0" role="button" onclick="flowerWish('Pink plumeria')" onkeydown="if(event.key==='Enter')flowerWish('Pink plumeria')">
+      <img src="https://images.unsplash.com/photo-1756566762052-0dfcb6e5dc33?auto=format&fit=crop&w=900&q=85" alt="Pink plumeria flower">
+      <strong>Pink Plumeria</strong><small>For soft and lovely moments</small>
+    </article>
+    <article class="photo-card" tabindex="0" role="button" onclick="flowerWish('White plumeria')" onkeydown="if(event.key==='Enter')flowerWish('White plumeria')">
+      <img src="https://images.unsplash.com/photo-1770823324464-ea3373db2586?auto=format&fit=crop&w=900&q=85" alt="White plumeria flower">
+      <strong>White Plumeria</strong><small>A little calm and sunshine</small>
+    </article>
+    <article class="photo-card" tabindex="0" role="button" onclick="flowerWish('Sunflower')" onkeydown="if(event.key==='Enter')flowerWish('Sunflower')">
+      <img src="https://images.unsplash.com/photo-1533523611631-15e4ef69be08?auto=format&fit=crop&w=900&q=85" alt="Golden sunflower">
+      <strong>Golden Sunflower</strong><small>For bright days ahead</small>
+    </article>
+    <article class="photo-card" tabindex="0" role="button" onclick="flowerWish('Sunflower field')" onkeydown="if(event.key==='Enter')flowerWish('Sunflower field')">
+      <img src="https://images.unsplash.com/photo-1533598313300-ac574e6dd10d?auto=format&fit=crop&w=900&q=85" alt="Sunflower field in warm light">
+      <strong>Sunflower Field</strong><small>A whole field of good wishes</small>
+    </article>
   </div>
-</main>
+  <div class="note" id="flowerNote" aria-live="polite">Psst… tap a flower to uncover a little wish 🌼</div>
+</section>
+
+<section class="dog-section" id="puppies">
+  <div class="eyebrow">important birthday business</div>
+  <h2>Mandatory puppy break 🐶</h2>
+  <p class="lead">Because a birthday is always better with a few adorable faces. Tap a puppy to send it a virtual pat.</p>
+  <div class="dog-grid">
+    <article class="photo-card" tabindex="0" role="button" onclick="pet('the fluffy golden retriever')" onkeydown="if(event.key==='Enter')pet('the fluffy golden retriever')">
+      <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=900&q=85" alt="Golden retriever sitting outdoors">
+      <strong>Sunny</strong>
+    </article>
+    <article class="photo-card" tabindex="0" role="button" onclick="pet('the happy little dog')" onkeydown="if(event.key==='Enter')pet('the happy little dog')">
+      <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=85" alt="Cute dog looking at the camera">
+      <strong>Cookie</strong>
+    </article>
+    <article class="photo-card" tabindex="0" role="button" onclick="pet('the tiny best friend')" onkeydown="if(event.key==='Enter')pet('the tiny best friend')">
+      <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=85" alt="Small dog portrait">
+      <strong>Muffin</strong>
+    </article>
+  </div>
+  <div class="note" id="petNote" aria-live="polite">Three tiny faces, unlimited tail wags. 🐾</div>
+</section>
+
+<section id="letter">
+  <div class="eyebrow">a little note, from me to you</div>
+  <h2>There's a letter for you 💌</h2>
+  <p class="lead">No big speech. Just a few warm wishes for your day.</p>
+  <div class="letter-wrap">
+    <div class="envelope">
+      <div class="envelope-top" aria-hidden="true">💌</div>
+      <button class="pill" id="openLetter" onclick="toggleLetter()">Open your letter</button>
+      <div class="letter-paper" id="letterPaper">
+        <p>Dear Anshii,</p>
+        <p>Happy Birthday! 🌻</p>
+        <p>I hope this year brings you plenty of reasons to smile, peaceful days, exciting little adventures and people who make you feel appreciated. May you keep finding joy in the things you love — whether that's a beautiful flower, a cute dog, a creative little moment or simply a really good day.</p>
+        <p>Here's wishing you more sunshine than cloudy days, more laughter than worries, and lots of lovely memories waiting to happen.</p>
+        <p>Stay happy, take care of yourself, and keep blooming in your own way.</p>
+        <div class="signature">With warm wishes 💗</div>
+      </div>
+    </div>
+  </div>
+  <div class="surprise">
+    <div class="big">🎂 🌻 🐾</div>
+    <h2 style="font-size:clamp(28px,5vw,42px);margin:10px 0">One last birthday wish!</h2>
+    <p class="lead" style="margin-bottom:18px">May your year be as colourful as this little garden.</p>
+    <button class="pill" onclick="finalSurprise()">Make it rain birthday wishes ✨</button>
+    <div class="note" id="finalNote" aria-live="polite">A little happiness is on its way!</div>
+  </div>
+</section>
+<footer><a href="#top">Back to the top ↑</a><br><br>Made with flowers, puppy smiles and a little birthday magic. 🌼</footer>
+
 <script>
-const scenes=[...document.querySelectorAll('.scene')];
-const total=60000;
-let elapsed=0, started=false, paused=true, lastStamp=0, raf=0, audioOn=false, audioCtx=null, musicTimer=null;
-const progress=document.getElementById('progress'), clock=document.getElementById('clock');
-const playBtn=document.getElementById('playPause'), soundBtn=document.getElementById('soundBtn');
-function format(ms){const sec=Math.floor(ms/1000);return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`}
-function showScene(index){scenes.forEach((s,i)=>s.classList.toggle('active',i===index))}
-function sceneIndex(ms){return Math.min(4,Math.floor(ms/12000))}
-function update(){progress.style.width=(elapsed/total*100)+'%';clock.textContent=`${format(elapsed)} / 1:00`;showScene(sceneIndex(elapsed))}
-function tick(stamp){if(paused)return;if(!lastStamp)lastStamp=stamp;elapsed=Math.min(total,elapsed+(stamp-lastStamp));lastStamp=stamp;update();if(elapsed>=total){paused=true;playBtn.textContent='▶';return}raf=requestAnimationFrame(tick)}
-function play(){if(elapsed>=total)elapsed=0;paused=false;lastStamp=0;started=true;document.getElementById('tapHint').textContent='';playBtn.textContent='Ⅱ';raf=requestAnimationFrame(tick)}
-function pause(){paused=true;cancelAnimationFrame(raf);playBtn.textContent='▶'}
-function toggle(){if(paused)play();else pause()}
-document.getElementById('begin').addEventListener('click',()=>{play();if(audioOn)startMusic()});
-playBtn.addEventListener('click',toggle);
-document.getElementById('restart').addEventListener('click',()=>{pause();elapsed=0;update();play()});
-function petals(){const holder=document.getElementById('petals');const symbols=['✿','❀','🌸','✧'];for(let i=0;i<15;i++){const e=document.createElement('span');e.className='petal';e.textContent=symbols[i%symbols.length];e.style.left=(Math.random()*100)+'%';e.style.animationDelay=(Math.random()*8)+'s';e.style.animationDuration=(7+Math.random()*7)+'s';holder.appendChild(e)}}
-petals();
-// A small original, synthesized piano-like motif. Audio starts only after the visitor opts in.
-function note(freq,when,duration,volume=.025){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq,when);gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.08);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(when);osc.stop(when+duration+.03)}
-function chord(root,when){[root,root*1.25,root*1.5].forEach((f,i)=>note(f,when+i*.035,2.6,.009))}
-function startMusic(){if(audioCtx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=new AC();const seq=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,523.25];let step=0;function loop(){if(!audioOn||!audioCtx)return;const now=audioCtx.currentTime;const f=seq[step%seq.length];note(f,now,.95,.018);if(step%4===0)chord([130.81,146.83,164.81][Math.floor(step/4)%3],now);step++;musicTimer=setTimeout(loop,850)}audioCtx.resume().then(loop)}
-function stopMusic(){if(musicTimer)clearTimeout(musicTimer);if(audioCtx){audioCtx.close();audioCtx=null}}
-soundBtn.addEventListener('click',()=>{audioOn=!audioOn;soundBtn.textContent=audioOn?'♫ Sound on':'♫ Sound off';if(audioOn)startMusic();else stopMusic()});
-update();
+
+
+// Locally bundled Happy Birthday instrumental; starts only after a visitor taps Play.
+const birthdayTrack=document.getElementById('birthdayTrack');
+const toggleMusic=document.getElementById('musicToggle');
+const volumeControl=document.getElementById('musicVolume');
+birthdayTrack.volume=Number(volumeControl.value)/100;
+function updateMusicVolume(){birthdayTrack.volume=Number(volumeControl.value)/100}
+async function toggleBirthdayMusic(){
+  if(!birthdayTrack.paused){
+    birthdayTrack.pause();
+    toggleMusic.textContent='▶ Play birthday song';
+    document.getElementById('musicStatus').textContent='Paused · Happy Birthday';
+    return;
+  }
+  if(birthdayTrack.ended) birthdayTrack.currentTime=0;
+  try{
+    await birthdayTrack.play();
+    toggleMusic.textContent='Ⅱ Pause song';
+    document.getElementById('musicStatus').textContent='♪ Happy Birthday to You';
+  }catch(error){
+    document.getElementById('musicStatus').textContent='Tap Play again to allow sound';
+    toggleMusic.textContent='▶ Play birthday song';
+  }
+}
+birthdayTrack.addEventListener('ended',()=>{
+  toggleMusic.textContent='↻ Play again';
+  document.getElementById('musicStatus').textContent='Birthday song finished 💗';
+});
+toggleMusic.addEventListener('click',toggleBirthdayMusic);
+volumeControl.addEventListener('input',updateMusicVolume);
+
+function sprinkle(count=24){
+  const holder=document.getElementById('petals');
+  const symbols=['🌸','🌼','✨','💗','🐾'];
+  for(let i=0;i<count;i++){
+    const el=document.createElement('span');el.className='petal';
+    el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(3+Math.random()*4)+'s';
+    el.style.animationDelay=(Math.random()*.7)+'s';
+    holder.appendChild(el);setTimeout(()=>el.remove(),8000);
+  }
+}
+function flowerWish(name){
+  const wishes=[
+    `${name} says: may something lovely find you today. 🌸`,
+    'A tiny reminder that you deserve beautiful things. 🤍',
+    'Keep blooming in your own wonderful way, Anshii. 🌻',
+    'Sending you a pocketful of sunshine and smiles. ✨'
+  ];
+  document.getElementById('flowerNote').textContent=wishes[Math.floor(Math.random()*wishes.length)];
+  sprinkle(8);
+}
+function pet(name){
+  document.getElementById('petNote').textContent=`Pat sent to ${name}! Tail wagging activated. 🐶💗`;
+  sprinkle(12);
+}
+function toggleLetter(){
+  const paper=document.getElementById('letterPaper');
+  const open=paper.classList.toggle('open');
+  document.getElementById('openLetter').textContent=open?'Close your letter':'Open your letter';
+  if(open)sprinkle(14);
+}
+function finalSurprise(){
+  document.getElementById('finalNote').textContent='Happy Birthday, Anshii! Sending you sunshine, smiles and a thousand puppy kisses. 🐶💗🌻';
+  sprinkle(65);
+}
 </script>
 </body>
 </html>
