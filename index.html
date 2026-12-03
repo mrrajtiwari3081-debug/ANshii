@@ -168,6 +168,8 @@ h1,h2{color:#f4e9df}.italic{color:#dfa8bf}
 .portal-screen:after{width:min(110vw,980px);animation-delay:-3s;opacity:.55}
 @keyframes portalPulse{50%{transform:scale(1.08);opacity:.25}}
 .portal-content{position:relative;z-index:2;text-align:center;width:min(92%,620px);padding:30px 18px}
+
+.birthday-date{display:inline-block;margin:0 0 14px;padding:7px 13px;border:1px solid #d8b36a88;border-radius:999px;color:#e8c779;font-size:11px;letter-spacing:.24em;text-transform:uppercase;background:#21182755}.finale-date{display:block;margin:0 auto 12px;color:#f3d58d;font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase}
 .portal-kicker{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#d8b36a;margin:0 0 22px}
 .portal-title{font:clamp(42px,8vw,76px)/.98 Georgia,serif;font-weight:400;letter-spacing:-.045em;color:#f7e9d7;margin:0;text-shadow:0 0 28px #d8b36a33}
 .portal-title em{color:#e2b878;font-weight:400}
@@ -296,12 +298,20 @@ h1,h2{color:#f4e9df}.italic{color:#dfa8bf}
 
 .page-two-lock-notice{max-width:760px;margin:0 auto 14px;padding:11px 14px;border:1px solid #d8b36a66;border-radius:14px;background:linear-gradient(135deg,#2b2035,#191522);color:#f1dfbd;text-align:center;font:13px/1.6 Georgia,serif}
 .nav .actions button:disabled{opacity:.58;cursor:not-allowed;filter:saturate(.65)}
+
+
+
+/* Birthday journey polish: keep the finale calm and uncluttered. */
+.final-grid>.magic-card:nth-child(2),.final-grid>.magic-card:nth-child(3){display:none!important}
 </style></head>
 <body>
+
+
 <div class="portal-screen" id="portalScreen" aria-label="Anshika's magical birthday garden">
  <div class="fireflies" id="fireflies"></div>
  <div class="portal-content">
-  <p class="portal-kicker">A little world made just for you</p>
+  <div class="birthday-date">13 DEC · ANSHIKA’S DAY</div>
+ <p class="portal-kicker">A little world made just for you</p>
   <div class="gate-wrap"><div class="portal-orb"></div><div class="gate-arch"></div><div class="gate-door"></div></div>
   <h1 class="portal-title">Your own little<br><em>universe awaits.</em></h1>
   <p class="portal-sub">Somewhere between the stars and a garden in bloom.</p>
@@ -328,8 +338,8 @@ h1,h2{color:#f4e9df}.italic{color:#dfa8bf}
 <div class="hero-art"><span class="corner-flower a">✿</span><span class="hero-sun">🌻</span><span class="corner-flower b">✿</span><div class="hero-caption">Today is all about celebrating you.</div></div>
 </div></section>
 
-<section class="page" id="p2"><div id="pageTwoLockNotice" class="page-two-lock-notice" role="status">Page 2 is your magical challenge. Complete all four map stops, solve the symbol puzzle, and collect all three keys to unlock the next chapter.</div><div class="treasure-page">
- <div class="treasure-intro"><p class="eyebrow">A secret path, just for you</p><h2>Follow the <span class="italic">little map.</span></h2><p>Four hidden places are waiting in this enchanted garden. Tap each glowing marker to uncover its little surprise.</p></div>
+<section class="page" id="p2"><div id="pageTwoLockNotice" class="page-two-lock-notice" role="status">The little map is here if you feel like exploring. Every surprise is optional — your birthday story is ready whenever you are. </div><div class="treasure-page">
+ <div class="treasure-intro"><p class="eyebrow">A secret path, just for you</p><h2>Follow the <span class="italic">little map.</span></h2><p>Four little places are waiting in this enchanted garden. Explore whichever ones you like; there is no rush.</p></div>
  <div class="map-shell" id="treasureMap">
   <div class="map-grain"></div><div class="map-compass">NORTH<b>✧</b></div>
   <div class="butterfly-guide" id="butterflyGuide" aria-hidden="true"><span class="butterfly">🦋</span></div><div class="butterfly-hint" id="butterflyHint">Tap a glowing place — your butterfly will guide you</div>
@@ -354,10 +364,10 @@ h1,h2{color:#f4e9df}.italic{color:#dfa8bf}
   <button type="button" class="puzzle-reset" id="puzzleReset">Try again</button>
  </div>
  <div class="map-progress"><span id="mapProgressText">0 of 4 places discovered</span><span class="map-progress-track"><i id="mapProgressBar"></i></span></div>
- <p class="map-help">Discover all four places to unlock the next part of your birthday story.</p>
+ <p class="map-help">Explore at your own pace. You can continue whenever you are ready.</p>
  <div class="key-chest" id="keyChest">
   <p class="eyebrow">A treasure hidden beneath the map</p><h3>The chest of three keys</h3>
-  <p>Three little keys are scattered through this adventure. Collect them to open a secret birthday gift.</p>
+  <p>Three little keys are scattered through this adventure. Collect them if you would like to discover a bonus birthday surprise.</p>
   <div class="key-row" aria-label="Collect three keys">
    <button class="key-token" type="button" data-key="1" aria-label="Collect first key">⚿</button>
    <button class="key-token" type="button" data-key="2" aria-label="Collect second key">⚿</button>
@@ -399,30 +409,31 @@ h1,h2{color:#f4e9df}.italic{color:#dfa8bf}
 <div class="sign">Wishing you a wonderful year ahead.</div></div></div></div></section>
 
 <section class="page" id="p5"><div class="final-page">
- <div class="final-hero"><p class="eyebrow">The last little chapter</p><h2>A little more <span class="italic">magic.</span></h2><p class="lead">A few final surprises, saved for the end of your adventure.</p></div>
+ <div class="final-hero"><p class="eyebrow">The last little chapter</p><h2>A little more <span class="italic">magic.</span></h2><p class="lead">A few carefully chosen surprises, saved for the end of your adventure.</p></div>
  <div class="final-grid">
   <div class="magic-card"><h3>Make a birthday wish</h3><p>Tap the candles to let the little flames glow out. Make a wish of your own.</p><div class="cake-scene"><div class="cake" id="birthdayCake"><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span></div></div><button class="btn light" id="blowCandles">Blow out the candles</button><p id="cakeMessage">Three little flames, one big birthday wish.</p></div>
-  <div class="magic-card"><h3>Catch five fireflies</h3><p>Tap the little lights as they appear. Each one adds a little magic to your jar.</p><div class="firefly-game" id="fireflyGame" aria-label="Tap the glowing fireflies"></div><p id="fireflyCount">0 of 5 caught</p></div>
-  <div class="magic-card"><h3>The wishing pond</h3><p>Tap the water to send a flower across the pond and reveal a wish.</p><div class="pond" id="wishingPond"><span class="pond-flower">✿</span></div><button class="btn light" id="pondWish">Release a flower</button><p id="pondMessage">May good things find you in unexpected ways.</p></div>
+  <div class="magic-card"><h3>A jar of fireflies</h3><p>Tap the little lights as they appear. Each one adds a little magic to your jar.</p><div class="firefly-game" id="fireflyGame" aria-label="Tap the glowing fireflies"></div><p id="fireflyCount">0 of 5 caught</p></div>
+  <div class="magic-card"><h3>A flower on the pond</h3><p>Tap the water to send a flower across the pond and reveal a wish.</p><div class="pond" id="wishingPond"><span class="pond-flower">✿</span></div><button class="btn light" id="pondWish">Release a flower</button><p id="pondMessage">May good things find you in unexpected ways.</p></div>
   <div class="magic-card"><h3>A tiny world in a globe</h3><p>Give the little garden a shake and watch its magic swirl.</p><div class="globe" id="snowGlobe"></div><button class="btn light" id="shakeGlobe">Shake the globe</button><p id="globeMessage">A whole little garden, just for you.</p></div>
   <div class="magic-card"><h3>A mystery gift</h3><p>One last little box. Tap to see what's waiting inside.</p><div class="mystery-box" id="mysteryBox"></div><button class="btn light" id="openGift">Open your final gift</button><div class="gift-reveal" id="giftReveal" aria-live="polite"></div></div>
   <div class="magic-card"><h3>A letter, sealed for you</h3><p>There is a little note waiting at the end of this journey.</p><div style="font-size:42px;text-align:center;padding:12px;color:#b88755">✉</div><button class="btn light" id="openLetter">Open the letter</button></div>
  </div>
- <div class="finale-screen"><div class="finale-stars">✦ ✧ ✦ ✧ ✦</div><p class="eyebrow" style="color:#e7c98e">A wish for your next chapter</p><h3>Happy Birthday, Anshika.</h3><p>May your days be kind, your dreams keep growing, and your world always have room for a little magic.</p><button class="btn" id="finaleButton">Celebrate one more time ✦</button><p id="finaleMessage">Your little universe will always be here.</p></div>
+ <div class="magic-card" style="text-align:center;margin-top:18px"><h3>A wish meant only for you</h3><p>Tap the shooting star and let a little birthday wish find its way to you.</p><button class="btn light" id="shootingStarWish" aria-label="Tap the shooting star">☄ Make a wish</button><p id="starWishMessage" aria-live="polite">A little star is waiting for your wish.</p></div>
+ <div class="finale-screen"><div class="finale-stars">✦ ✧ ✦ ✧ ✦</div><span class="finale-date">13 DECEMBER · HER SPECIAL DAY</span><p class="eyebrow" style="color:#e7c98e">A wish for your next chapter</p><h3>Happy Birthday, Anshika.</h3><p>May your days be kind, your dreams keep growing, and your world always have room for a little magic.</p><button class="btn" id="finaleButton">Celebrate one more time ✦</button><p id="finaleMessage">Your little universe will always be here.</p></div>
 </div></section>
 </main>
 <footer class="nav"><div><div class="dots"><i class="dot active" id="d1"></i><i class="dot" id="d2"></i><i class="dot" id="d3"></i><i class="dot" id="d4"></i><i class="dot" id="d5"></i></div><div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:8px">A birthday story in five parts</div></div>
 <div class="actions"><button class="btn light" id="back" style="display:none">← Back</button><button class="btn" id="next">Next page →</button></div></footer>
 </div>
 <div class="music hidden" id="music"><button id="musicToggle">Ⅱ Pause music</button><span>Happy Birthday · instrumental</span></div>
-<div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-label="A birthday letter"><div class="letter-paper"><p style="letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:#9b7659">A little note for you</p><h2 style="font-size:30px;margin:8px 0 16px">Dear Anshika,</h2><p>Happy Birthday. I hope this year brings you peaceful mornings, exciting little discoveries, kind people, and plenty of reasons to smile. Keep finding time for the flowers, the dogs, the places you want to see, and all the things that make you feel like yourself.</p><p>May the days ahead be full of warmth, laughter, good health and lovely surprises. You deserve a year that feels bright in all the right ways.</p><p style="text-align:right;margin-top:22px">Wishing you a beautiful year ahead.</p><button class="btn" id="closeLetter">Close letter</button></div></div>
+<div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-label="A birthday letter"><div class="letter-paper"><p style="letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:#9b7659">A little note for you</p><h2 style="font-size:30px;margin:8px 0 16px">Dear Anshika,</h2><p>Happy Birthday. I hope this year brings you peaceful mornings, exciting little discoveries, kind people, and plenty of reasons to smile. Keep finding time for the flowers, the dogs, the places you want to see, and all the things that make you feel like yourself.</p><p>May the days ahead be full of warmth, laughter, good health and lovely surprises. You deserve a year that feels bright in all the right ways.</p><p>And a small secret wish: may you always feel appreciated, even on the ordinary days—not just on your birthday.</p><p style="text-align:right;margin-top:22px">Wishing you a beautiful year ahead.</p><button class="btn" id="closeLetter">Close letter</button></div></div>
 <script>
 const song=document.getElementById('song');let page=1;
 // Page 2 is a required adventure checkpoint: map + puzzle + three-key chest.
 let puzzleCompleted=false;
 let chestKeysCollected=0;
-function pageTwoComplete(){return discoveredPlaces.size===4 && puzzleCompleted && chestKeysCollected===3;}
-function refreshPageTwoGate(){const next=document.getElementById('next');if(!next)return;const locked=page===2&&!pageTwoComplete();next.disabled=locked;next.textContent=locked?'Complete the map, puzzle & chest to continue 🔒':'Continue to memories →';}
+function pageTwoComplete(){return true;}
+function refreshPageTwoGate(){const next=document.getElementById('next');if(!next)return;const locked=page===2&&!pageTwoComplete();next.disabled=locked;next.textContent=locked?'Continue to memories →':'Continue to memories →';}
 
 // Each portrait is revealed individually when its surprise cover is tapped.
 document.querySelectorAll('.photo-wrap').forEach((wrap)=>{
@@ -431,7 +442,7 @@ document.querySelectorAll('.photo-wrap').forEach((wrap)=>{
  wrap.addEventListener('keydown',(event)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();reveal();}});
 });
 
-function go(n){if(n<1||n>5)return;if(n>2&& !pageTwoComplete()){page=2;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p2').classList.add('active');document.getElementById('count').textContent='02 / 05';[1,2,3,4,5].forEach(i=>document.getElementById('d'+i).classList.toggle('active',i===2));document.getElementById('next').style.display='inline-block';refreshPageTwoGate();document.getElementById('pageTwoLockNotice')?.scrollIntoView({behavior:'smooth',block:'center'});return;}page=n;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p'+n).classList.add('active');document.getElementById('count').textContent=String(n).padStart(2,'0')+' / 05';[1,2,3,4,5].forEach(i=>document.getElementById('d'+i).classList.toggle('active',i===n));document.getElementById('back').style.display=n===1?'none':'inline-block';document.getElementById('next').style.display=n===5?'none':'inline-block';document.getElementById('next').disabled=(n===2&&!pageTwoComplete());document.getElementById('next').textContent=n===2?(pageTwoComplete()?'Continue to memories →':'Complete the map, puzzle & chest to continue 🔒'):n===4?'Continue to the final magic →':'Next page →';window.scrollTo({top:0,behavior:'smooth'});}
+function go(n){if(n<1||n>5)return;if(n>2&& !pageTwoComplete()){page=2;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p2').classList.add('active');document.getElementById('count').textContent='02 / 05';[1,2,3,4,5].forEach(i=>document.getElementById('d'+i).classList.toggle('active',i===2));document.getElementById('next').style.display='inline-block';refreshPageTwoGate();document.getElementById('pageTwoLockNotice')?.scrollIntoView({behavior:'smooth',block:'center'});return;}page=n;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p'+n).classList.add('active');document.getElementById('count').textContent=String(n).padStart(2,'0')+' / 05';[1,2,3,4,5].forEach(i=>document.getElementById('d'+i).classList.toggle('active',i===n));document.getElementById('back').style.display=n===1?'none':'inline-block';document.getElementById('next').style.display=n===5?'none':'inline-block';document.getElementById('next').disabled=(n===2&&!pageTwoComplete());document.getElementById('next').textContent=n===2?(pageTwoComplete()?'Continue to memories →':'Continue to memories →'):n===4?'Continue to the final magic →':'Next page →';window.scrollTo({top:0,behavior:'smooth'});}
 
 // Sequence puzzle: flower -> butterfly -> star. The map remains usable even if skipped.
 (()=>{
@@ -518,7 +529,7 @@ document.getElementById('bloomBtn').addEventListener('click',()=>{
  const stage=document.getElementById('flowerStage'),btn=document.getElementById('bloomBtn'),cap=document.getElementById('bloomCaption');
  stage.classList.remove('bloom');void stage.offsetWidth;
  stage.classList.add('bloom');
- btn.textContent='Bloom again ↻';cap.textContent='Look at that sunshine — fully in bloom.';
+ btn.textContent='Bloom again ↻';cap.textContent='Some people make ordinary days feel a little brighter. Hope you keep blooming, Anshi. ✦';
 });
 
 document.getElementById('breakKitkat').addEventListener('click',()=>{
@@ -544,5 +555,7 @@ document.getElementById('pondWish').addEventListener('click',()=>{const pond=doc
 document.getElementById('shakeGlobe').addEventListener('click',()=>{const g=document.getElementById('snowGlobe');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');document.getElementById('globeMessage').textContent='A little snowfall of petals, just for you.';});
 document.getElementById('openGift').addEventListener('click',()=>{document.getElementById('mysteryBox').style.transform='translateY(-8px) rotate(-5deg)';document.getElementById('giftReveal').textContent='Surprise! Your next chapter is full of wonderful possibilities. ✦';document.getElementById('openGift').textContent='Gift opened ✓';});
 const letterModal=document.getElementById('letterModal');document.getElementById('openLetter').addEventListener('click',()=>letterModal.classList.add('open'));document.getElementById('closeLetter').addEventListener('click',()=>letterModal.classList.remove('open'));letterModal.addEventListener('click',e=>{if(e.target===letterModal)letterModal.classList.remove('open')});
+document.getElementById('shootingStarWish').addEventListener('click',()=>{const btn=document.getElementById('shootingStarWish'),msg=document.getElementById('starWishMessage');btn.textContent='Wish sent ✦';msg.textContent='May life surprise you with beautiful moments, kind people, and reasons to smile that you never saw coming.';const c=document.getElementById('confetti');c.classList.remove('burst');void c.offsetWidth;c.classList.add('burst');});
 document.getElementById('finaleButton').addEventListener('click',()=>{const c=document.getElementById('confetti');c.classList.remove('burst');void c.offsetWidth;c.classList.add('burst');document.getElementById('finaleMessage').textContent='May this birthday be the beginning of a beautiful year.';});
+
 </script></body></html>
